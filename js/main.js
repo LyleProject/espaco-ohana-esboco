@@ -120,6 +120,7 @@
     var grupos = $('#grupos-servicos');
     if (!abas || !grupos) return;
 
+    var numero = 0;
     D.categorias.forEach(function (cat, i) {
       var lista = D.servicos.filter(function (s) { return s.categoria === cat.id; });
 
@@ -130,12 +131,14 @@
       });
       abas.appendChild(aba);
 
-      var cartoes = el('div', { 'class': 'cartoes' });
+      var cartoes = el('div', { 'class': 'cartoes cascata' });
       lista.forEach(function (s) {
+        numero += 1;
         var agendar = el('a', { 'class': 'link-seta', href: '#agendar', 'data-servico': s.id, 'aria-label': 'Agendar este serviço: ' + s.nome }, [
           el('span', { text: 'Agendar este serviço' }), icone('seta')
         ]);
         cartoes.appendChild(el('article', { 'class': 'cartao' }, [
+          el('span', { 'class': 'cartao__num', 'aria-hidden': 'true', 'data-n': (numero < 10 ? '0' : '') + numero }),
           el('span', { 'class': 'cartao__icone' }, [icone(s.icone)]),
           el('div', { 'class': 'cartao__corpo' }, [
             el('h4', { text: s.nome }),
@@ -149,7 +152,10 @@
         ]));
       });
 
-      var titulo = el('h3', { 'class': 'grupo__titulo', text: cat.nome });
+      var titulo = el('div', { 'class': 'grupo__lado' }, [
+        el('h3', { 'class': 'grupo__titulo', text: cat.nome }),
+        el('p', { 'class': 'grupo__qtd', text: lista.length + (lista.length === 1 ? ' serviço' : ' serviços') })
+      ]);
       grupos.appendChild(el('div', {
         'class': 'grupo' + (i === 0 ? '' : ' inativo'), id: 'grupo-' + cat.id, role: 'tabpanel',
         'aria-labelledby': 'aba-' + cat.id, 'data-qtd': String(lista.length)
@@ -283,7 +289,7 @@
 
   /* ---------- 6. Aparecer suave ao rolar ---------- */
   (function revelar() {
-    var itens = $$('.rv');
+    var itens = $$('.rv, .cascata');
     if (!('IntersectionObserver' in window)) {
       itens.forEach(function (i) { i.classList.add('on'); });
       return;
@@ -557,5 +563,30 @@
         }, { threshold: 0.05 }).observe(form);
       }
     }
+  })();
+
+  /* ---------- 11. Troca de seção com transição ---------- */
+  /* Ao tocar num link do menu para uma seção distante, a tela atual sai e a nova entra
+     (recurso do próprio navegador). Onde ele não existe, pelo teclado ou para quem pede
+     menos movimento, vale a rolagem normal de sempre. */
+  (function trocaDeSecao() {
+    if (!doc.startViewTransition || !window.matchMedia) return;
+    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
+    doc.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calmo.matches) return;
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      var alvo = id ? doc.getElementById(id) : null;
+      if (!alvo) return;
+      /* perto, a rolagem suave já resolve */
+      if (Math.abs(alvo.getBoundingClientRect().top) < window.innerHeight * 1.2) return;
+      e.preventDefault();
+      /* primeiro guarda o endereço (o navegador memoriza a posição atual para o 'voltar'), depois troca */
+      history.pushState(null, '', '#' + id);
+      doc.startViewTransition(function () {
+        alvo.scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+    });
   })();
 })();

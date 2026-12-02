@@ -29,7 +29,7 @@
 <meta name="twitter:image" content="https://lyleproject.github.io/espaco-ohana-esboco/img/og-espaco-ohana.jpg">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/allura.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="img/hero-800.webp" imagesrcset="img/hero-800.webp 640w, img/hero-1440.webp 1152w" imagesizes="(min-width: 960px) 420px, 62vw" fetchpriority="high">
@@ -135,6 +135,7 @@
 
 <!-- ============ TOPO FIXO ============ -->
 <header class="topo" id="topo">
+  <div class="progresso" aria-hidden="true"></div>
   <div class="container topo__linha">
     <!-- TROCAR pelo logo original da cliente (pedir arquivo) -->
     <a class="logo" href="#inicio" aria-label="Espaço Ohana, beleza e bem-estar: voltar ao início">
@@ -221,7 +222,7 @@
 <!-- ============ SERVIÇOS ============ -->
 <section class="secao" id="servicos">
   <div class="container">
-    <div class="cabecalho rv">
+    <div class="cabecalho cascata">
       <div class="divisor" aria-hidden="true"><svg><use href="#rosa"/></svg></div>
       <h2>Cuidados pensados para <span class="cursiva">você</span></h2>
       <p>Cada atendimento é individual: antes de qualquer técnica, a Dai entende o seu momento para indicar o cuidado mais adequado.</p>
@@ -259,7 +260,7 @@
         <p>“Cada atendimento deve ter presença, atenção e propósito, porque você não é apenas mais um horário na agenda.”</p>
       </blockquote>
       <h3 class="sub">Especialista em</h3>
-      <ul class="especialidades">
+      <ul class="especialidades cascata">
         <li><svg class="ic" aria-hidden="true"><use href="#i-lotus"/></svg><span><strong>Massoterapia</strong> relaxamento e equilíbrio para corpo e mente.</span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-frasco"/></svg><span><strong>Aromaterapia</strong> aromas que transformam sensações.</span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-ventosa"/></svg><span><strong>Ventosaterapia</strong> alívio das tensões musculares de forma natural.</span></li>
@@ -290,7 +291,7 @@
         </div>
       </div>
     </div>
-    <ul class="beneficios rv">
+    <ul class="beneficios cascata">
       <li><svg class="ic" aria-hidden="true"><use href="#i-pluma"/></svg><h3>Corpo</h3><p>Alívio das tensões musculares, sensação de leveza e mais conforto.</p></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-lua"/></svg><h3>Mente</h3><p>Relaxamento, menos sensação de estresse e mais tranquilidade.</p></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-coracao"/></svg><h3>Bem-estar</h3><p>Uma pausa para renovar as energias e valorizar o autocuidado.</p></li>
@@ -356,16 +357,19 @@
       <footer>Dai Rodrigues</footer>
     </blockquote>
 
-    <!-- Bloco pensado para a Dai mandar o link direto para as clientes -->
+    <!-- Bloco pensado para a Dai mandar o link direto para as clientes.
+         O botão de compartilhar NÃO fala com o espaço: abre o compartilhamento do aparelho
+         (ou o WhatsApp) para a pessoa escolher para quem mandar, inclusive para ela mesma. -->
     <div class="cuidados rv" id="cuidados-pos-epilacao">
       <svg class="ramo ramo--cuidados" aria-hidden="true"><use href="#ramo"/></svg>
       <p class="etiqueta">Para guardar</p>
       <h3 class="cuidados__titulo">Cuidados depois da epilação</h3>
       <p class="cuidados__intro">A epilação acontece na maca. O resultado é construído <span class="cursiva">todos os dias.</span></p>
-      <ol class="checklist" id="lista-cuidados"></ol>
+      <ol class="checklist cascata" id="lista-cuidados"></ol>
+      <p class="cuidados__dica">Para não esquecer: guarde esta lista no seu celular ou mande para quem você quiser.</p>
       <div class="cuidados__acoes">
-        <button class="btn btn--cobre btn--g" type="button" id="enviar-cuidados"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar estes cuidados no WhatsApp</button>
-        <button class="btn btn--contorno btn--g" type="button" id="copiar-link"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar link</button>
+        <button class="btn btn--contorno" type="button" id="enviar-cuidados"><svg class="ic" aria-hidden="true"><use href="#i-compartilhar"/></svg>Compartilhar a lista</button>
+        <button class="btn btn--contorno" type="button" id="copiar-link"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar link</button>
       </div>
       <p class="cuidados__status" id="status-copia" role="status" aria-live="polite"></p>
     </div>
@@ -381,14 +385,14 @@
 <!-- ============ O ESPAÇO ============ -->
 <section class="secao espaco" id="espaco">
   <div class="container">
-    <div class="cabecalho rv">
+    <div class="cabecalho cascata">
       <div class="divisor" aria-hidden="true"><svg><use href="#rosa"/></svg></div>
       <h2>Um espaço de <em>tranquilidade</em> e autocuidado</h2>
       <p>No Centro de Mairiporã, um ambiente limpinho, organizado e aconchegante, preparado para você relaxar.</p>
     </div>
   </div>
   <div class="container container--galeria">
-    <ul class="galeria rv" id="galeria" aria-label="Fotos do Espaço Ohana. Toque em uma foto para ampliar.">
+    <ul class="galeria cascata" id="galeria" aria-label="Fotos do Espaço Ohana. Toque em uma foto para ampliar.">
       <li class="galeria__item g1">
         <button type="button" aria-label="Ampliar foto: sala de atendimento com a Dai ao lado da maca">
           <picture>
@@ -478,14 +482,14 @@
 <!-- ============ DEPOIMENTOS ============ -->
 <section class="secao depoimentos" id="depoimentos">
   <div class="container">
-    <div class="cabecalho rv">
+    <div class="cabecalho cascata">
       <div class="divisor" aria-hidden="true"><svg><use href="#rosa"/></svg></div>
       <h2>O que dizem as <em>clientes</em></h2>
       <p class="nota-google"><span class="nota-google__num"><span data-d="nota">5,0</span> <svg class="ic ic--cheio" aria-hidden="true"><use href="#i-estrela"/></svg></span> no Google · <span data-d="avaliacoes">45</span> avaliações</p>
     </div>
   </div>
   <div class="container container--galeria">
-    <ul class="depos rv" aria-label="Avaliações de clientes no Google">
+    <ul class="depos cascata" aria-label="Avaliações de clientes no Google">
       <li class="depo">
         <p class="estrelas" role="img" aria-label="5 de 5 estrelas"><svg class="ic ic--cheio" aria-hidden="true"><use href="#i-estrela"/></svg><svg class="ic ic--cheio" aria-hidden="true"><use href="#i-estrela"/></svg><svg class="ic ic--cheio" aria-hidden="true"><use href="#i-estrela"/></svg><svg class="ic ic--cheio" aria-hidden="true"><use href="#i-estrela"/></svg><svg class="ic ic--cheio" aria-hidden="true"><use href="#i-estrela"/></svg></p>
         <blockquote><p>“O atendimento é impecável do começo ao fim. Pessoas atenciosas, carinhosas, parecia que as conhecia há muito tempo. Minha make e a da minha mãe duraram a festa inteira, ficou impecável e olha que choramos e dançamos muito... cabelo impecável também. Parabéns a toda equipe.”</p></blockquote>
@@ -515,7 +519,7 @@
       <p>As respostas para o que mais perguntam. Se ficar alguma dúvida, é só chamar.</p>
       <a class="link-seta" data-wa="padrao" target="_blank" rel="noopener">Chamar no WhatsApp<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
     </div>
-    <div class="sanfona rv">
+    <div class="sanfona cascata">
       <details>
         <summary>Precisa agendar?<svg class="ic" aria-hidden="true"><use href="#i-mais"/></svg></summary>
         <p>Sim, atendemos somente com hora marcada. Agende pelo <a href="#agendar">formulário</a> ou pelo <a data-wa="padrao" target="_blank" rel="noopener">WhatsApp</a>.</p>
@@ -560,7 +564,7 @@
       <div class="divisor divisor--esq" aria-hidden="true"><svg><use href="#rosa"/></svg></div>
       <h2>Agende seu <span class="cursiva">momento</span></h2>
       <p>Preencha em 1 minuto e a sua mensagem chega pronta no WhatsApp da Dai. Ela confirma o horário com você.</p>
-      <ol class="passos">
+      <ol class="passos cascata">
         <li><span>1</span>Você escolhe o serviço, o dia e o período.</li>
         <li><span>2</span>A mensagem abre pronta no seu WhatsApp.</li>
         <li><span>3</span>A Dai confirma o horário com você.</li>

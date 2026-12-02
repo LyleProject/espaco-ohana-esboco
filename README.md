@@ -17,7 +17,7 @@ são montados a partir desse arquivo. Para mudar algo, altere só lá.
 - `js/dados.js` — conteúdo
 - `js/main.js` — comportamento (formulário → WhatsApp, galeria, menu, mapa)
 - `img/` — fotos em WebP e JPG, em dois tamanhos
-- `fonts/` — Allura, Cormorant Garamond e Jost (Google Fonts, licença OFL)
+- `fonts/` — Allura, Fraunces e Jost (Google Fonts, licença OFL)
 
 ## Links diretos para o agendamento
 
