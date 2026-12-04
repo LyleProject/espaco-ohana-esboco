@@ -111,7 +111,10 @@
   var LINKS = { maps: D.links.maps, waze: D.links.waze, instagram: D.instagram.url };
   $$('[data-link]').forEach(function (a) { a.href = LINKS[a.getAttribute('data-link')]; });
 
-  var MENSAGENS = { padrao: D.whatsapp.mensagemPadrao, evento: D.whatsapp.mensagemEvento };
+  var MENSAGENS = {
+    padrao: D.whatsapp.mensagemPadrao, evento: D.whatsapp.mensagemEvento,
+    natal: D.whatsapp.mensagemNatal, presente: D.whatsapp.mensagemPresente, anoNovo: D.whatsapp.mensagemAnoNovo
+  };
   $$('[data-wa]').forEach(function (a) { a.href = linkWhats(MENSAGENS[a.getAttribute('data-wa')]); });
 
   /* ---------- 2. Cartões de serviço (abas no celular, grade no computador) ---------- */

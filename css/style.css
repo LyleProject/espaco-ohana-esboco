@@ -943,3 +943,197 @@ h2 em, h1 em { font-style: italic; font-weight: 400; color: var(--cobre); }
 }
 
 .sem-rolagem { overflow: hidden; }
+
+/* ==========================================================
+   DECORAÇÃO POR ÉPOCA (o atributo data-season é posto por js/season.js)
+   natal: 20/11 a 25/12 · ano-novo: 26/12 a 31/12 · normal: resto do ano
+   ========================================================== */
+html:not([data-season="natal"]) .s-natal,
+html:not([data-season="ano-novo"]) .s-ano,
+html[data-season="natal"] .s-normal,
+html[data-season="ano-novo"] .s-normal { display: none !important; }
+
+:root { --ouro: #D9B97A; --ouro-claro: #F1DFB6; }
+html[data-season="natal"] {
+  --f-fundo: radial-gradient(120% 80% at 15% 0%, #7C2433 0%, #5A1621 48%, #3A0E15 100%);
+  --f-acento: var(--ouro); --f-acento-claro: var(--ouro-claro);
+  --f-texto: #F5E7DF; --f-titulo: #FFF8F1; --f-escuro: #3A0E15;
+}
+html[data-season="ano-novo"] {
+  --f-fundo: radial-gradient(120% 80% at 85% 0%, #3B2D1F 0%, #1F1712 50%, #0F0B08 100%);
+  --f-acento: #E2C47E; --f-acento-claro: #F5E6BF;
+  --f-texto: #EDE3D6; --f-titulo: #FFFFFF; --f-escuro: #120D0A;
+}
+
+/* ---------- Topo da página nas festas ---------- */
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero { background: var(--f-fundo); color: var(--f-texto); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero h1 { color: var(--f-titulo); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .cursiva { color: var(--f-acento); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .etiqueta { color: var(--f-acento-claro); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .etiqueta::before { background: var(--f-acento); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero__sub { color: var(--f-texto); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .btn--cobre { background: var(--f-acento); color: var(--f-escuro); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .7); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .btn--cobre:hover { background: var(--f-acento-claro); color: var(--f-escuro); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .btn--contorno { color: var(--f-titulo); border-color: var(--f-acento); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .btn--contorno:hover { background: var(--f-acento); border-color: var(--f-acento); color: var(--f-escuro); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .selo,
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .selo strong { color: var(--f-titulo); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .selo .ic { color: var(--f-acento); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .ramo { color: var(--f-acento); opacity: .5; }
+html:is([data-season="natal"], [data-season="ano-novo"]) .arco--hero::before { border-color: var(--f-acento); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero :focus-visible { outline-color: var(--f-acento-claro); }
+
+/* Logo e menu claros enquanto o topo está sobre o fundo escuro (ao rolar, volta ao normal) */
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .logo__nome,
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .logo__rosa { color: var(--f-acento); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .logo__sub { color: var(--f-texto); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .logo__sub::before,
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .logo__sub::after { background: var(--f-acento); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .nav a { color: var(--f-texto); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .menu-btn span { background: var(--f-titulo); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) .btn--cobre { background: var(--f-acento); color: var(--f-escuro); }
+html:is([data-season="natal"], [data-season="ano-novo"]) .topo:not(.rolou) :focus-visible { outline-color: var(--f-acento-claro); }
+
+/* Laço de Natal e estrelas de Ano Novo sobre as fotos em arco */
+.laco {
+  position: absolute; z-index: 3; left: 50%; top: -30px; width: 96px; height: 73px;
+  transform: translateX(-50%); color: var(--ouro); pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .35));
+}
+.estrelas {
+  position: absolute; z-index: 3; right: -22px; top: -18px; width: 96px; height: 64px;
+  color: var(--f-acento, #E2C47E); pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(242, 214, 150, .55));
+}
+
+/* Brilhos dourados (Natal: caem devagar · Ano Novo: piscam no lugar) */
+.brilhos { display: none; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+html:is([data-season="natal"], [data-season="ano-novo"]) .hero .brilhos,
+.festa .brilhos { display: block; }
+.brilhos i {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+  border-radius: 50%; background: var(--f-acento, var(--ouro)); opacity: .75;
+  box-shadow: 0 0 10px 1px rgba(242, 214, 150, .6);
+}
+html[data-season="ano-novo"] .brilhos i { border-radius: 1px; transform: rotate(45deg); }
+.brilhos i:nth-child(1)  { --x: 6%;  --y: 12%; --s: 5px; --t: 13s; --d: -1s; }
+.brilhos i:nth-child(2)  { --x: 15%; --y: 64%; --s: 3px; --t: 10s; --d: -6s; }
+.brilhos i:nth-child(3)  { --x: 23%; --y: 30%; --s: 6px; --t: 15s; --d: -9s; }
+.brilhos i:nth-child(4)  { --x: 31%; --y: 82%; --s: 4px; --t: 11s; --d: -3s; }
+.brilhos i:nth-child(5)  { --x: 40%; --y: 8%;  --s: 3px; --t: 12s; --d: -7s; }
+.brilhos i:nth-child(6)  { --x: 48%; --y: 46%; --s: 5px; --t: 14s; --d: -11s; }
+.brilhos i:nth-child(7)  { --x: 56%; --y: 20%; --s: 4px; --t: 9s;  --d: -2s; }
+.brilhos i:nth-child(8)  { --x: 63%; --y: 72%; --s: 6px; --t: 16s; --d: -12s; }
+.brilhos i:nth-child(9)  { --x: 70%; --y: 36%; --s: 3px; --t: 10s; --d: -5s; }
+.brilhos i:nth-child(10) { --x: 77%; --y: 90%; --s: 5px; --t: 13s; --d: -8s; }
+.brilhos i:nth-child(11) { --x: 84%; --y: 14%; --s: 4px; --t: 11s; --d: -4s; }
+.brilhos i:nth-child(12) { --x: 90%; --y: 58%; --s: 6px; --t: 15s; --d: -10s; }
+.brilhos i:nth-child(13) { --x: 95%; --y: 28%; --s: 3px; --t: 12s; --d: -6s; }
+.brilhos i:nth-child(14) { --x: 11%; --y: 40%; --s: 4px; --t: 14s; --d: -13s; }
+
+/* ---------- Seções de época (Feliz Natal / Feliz Ano Novo) ---------- */
+.festa--natal {
+  --f-fundo: radial-gradient(120% 90% at 85% 0%, #3C5E4A 0%, #24392D 55%, #16241C 100%);
+  --f-acento: var(--ouro); --f-acento-claro: var(--ouro-claro);
+  --f-texto: #E6EEE7; --f-titulo: #FFF8F1; --f-escuro: #16241C;
+}
+.festa--ano {
+  --f-fundo: radial-gradient(120% 90% at 15% 0%, #FFFBF3 0%, #F6ECDA 60%, #EEDFC4 100%);
+  --f-acento: #A8823A; --f-acento-claro: #C9A45A;
+  --f-texto: var(--texto); --f-titulo: var(--cafe); --f-escuro: #FFFFFF;
+}
+.festa { background: var(--f-fundo); color: var(--f-texto); }
+.festa h2, .festa h3 { color: var(--f-titulo); }
+.festa__grade { display: grid; gap: 56px; align-items: center; }
+.festa__foto { display: flex; justify-content: center; padding-top: 24px; }
+.arco--festa { width: min(64vw, 300px); aspect-ratio: 4 / 5; }
+.arco--festa picture { height: 100%; }
+.arco--festa img { object-position: 50% 25%; }
+.arco--festa::before { border-color: var(--f-acento); }
+.festa__texto { text-align: center; }
+.festa__pre {
+  margin: 0 0 8px; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--f-acento-claro);
+}
+.festa--ano .festa__pre { color: #7E6026; }
+.festa__t {
+  font-family: var(--cursiva); font-weight: 400; letter-spacing: 0; line-height: 1;
+  font-size: clamp(3.6rem, 16vw, 6rem); color: var(--f-acento);
+}
+.festa--natal .festa__t { text-shadow: 0 0 34px rgba(217, 185, 122, .35); }
+.festa__texto > p:not(.festa__pre):not(.festa__nota) { max-width: 520px; margin: 18px auto 0; font-size: 1.1rem; }
+.festa__botoes { display: grid; gap: 12px; max-width: 420px; margin: 30px auto 0; }
+.festa__nota { margin: 18px auto 0; font-size: .9rem; opacity: .85; }
+.btn--ouro { background: var(--f-acento); color: var(--f-escuro); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .55); }
+.btn--ouro:hover { background: var(--f-acento-claro); color: var(--f-escuro); transform: translateY(-1px); }
+.btn--ouro .ic { width: 22px; height: 22px; }
+.btn--linha-ouro { background: transparent; color: var(--f-titulo); border-color: var(--f-acento); }
+.btn--linha-ouro:hover { background: var(--f-acento); color: var(--f-escuro); }
+.festa :focus-visible { outline-color: var(--f-titulo); }
+.ramo--festa { right: -46px; top: 40px; transform: scaleX(-1) rotate(-8deg); color: var(--ouro); opacity: .35; }
+
+@media (min-width: 600px) {
+  .festa__botoes { grid-template-columns: auto auto; justify-content: center; max-width: none; }
+}
+@media (min-width: 960px) {
+  .festa__grade { grid-template-columns: .85fr 1.15fr; gap: 80px; }
+  .festa__foto { justify-content: flex-end; }
+  .arco--festa { width: 340px; }
+  .festa__texto { text-align: left; }
+  .festa__texto > p:not(.festa__pre):not(.festa__nota) { margin-inline: 0; }
+  .festa__botoes { justify-content: flex-start; margin-inline: 0; }
+  .festa__nota { margin-inline: 0; }
+}
+
+/* ---------- Seletor da prévia (só no esboço; sai junto com o bloco em js/season.js) ----------
+   Celular: faixa fina logo abaixo do topo (não cobre botões). Computador: pílula no pé da tela. */
+.previa {
+  position: fixed; left: 0; right: 0; top: var(--topo); z-index: 99;
+  display: flex; align-items: center; justify-content: center; gap: 4px; height: 46px; padding: 0 8px;
+  background: rgba(23, 17, 13, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-family: var(--sans);
+}
+.previa__t { display: none; padding: 0 8px 0 10px; font-size: .78rem; color: #CDBFB2; white-space: nowrap; }
+.previa button {
+  min-height: 36px; padding: 6px 12px; border: 0; border-radius: 999px;
+  background: transparent; color: #F5E7DF; font: 500 .82rem/1 var(--sans); white-space: nowrap; cursor: pointer;
+}
+.previa button[aria-pressed="true"] { background: var(--ouro); color: #2A1A10; }
+.previa button:focus-visible { outline: 2px solid var(--ouro-claro); outline-offset: 2px; }
+html.tem-previa .hero { padding-top: calc(var(--topo) + 66px); }
+html.tem-previa { scroll-padding-top: calc(var(--topo) + 58px); }
+@media (min-width: 400px) { .previa__t { display: inline; } }
+@media (min-width: 960px) {
+  .previa {
+    top: auto; bottom: 14px; left: 50%; right: auto; transform: translateX(-50%);
+    height: auto; padding: 5px; border-radius: 999px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .55);
+  }
+  html.tem-previa .hero { padding-top: calc(var(--topo) + 40px); }
+  html.tem-previa { scroll-padding-top: calc(var(--topo) + 12px); }
+}
+@media print { .previa { display: none !important; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season="natal"] .brilhos i { top: -12px; animation: cair var(--t) var(--d) linear infinite; }
+  html[data-season="ano-novo"] .brilhos i { animation: piscar calc(var(--t) / 3) var(--d) ease-in-out infinite; }
+  .laco { animation: laco 4s ease-in-out infinite; }
+}
+/* Quem prefere menos movimento vê os brilhos parados e espalhados */
+@media (prefers-reduced-motion: reduce) {
+  .brilhos i { top: var(--y) !important; }
+}
+@keyframes cair {
+  from { transform: translate3d(0, -20px, 0); opacity: 0; }
+  10% { opacity: .85; }
+  50% { transform: translate3d(16px, 380px, 0); }
+  90% { opacity: .85; }
+  to { transform: translate3d(-8px, 820px, 0); opacity: 0; }
+}
+@keyframes piscar {
+  0%, 100% { opacity: .15; transform: rotate(45deg) scale(.6); }
+  50% { opacity: 1; transform: rotate(45deg) scale(1.15); }
+}
+@keyframes laco {
+  0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+  50% { transform: translateX(-50%) rotate(3deg); }
+}

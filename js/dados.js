@@ -15,7 +15,11 @@ window.OHANA = {
     numero: '5511977881468',
     exibicao: '(11) 97788-1468',
     mensagemPadrao: 'Olá! Vim pelo site do Espaço Ohana 🌸',
-    mensagemEvento: 'Olá! Vim pelo site e quero um orçamento para noiva/evento. Data: __ / Local: __ / Quantas pessoas: __'
+    mensagemEvento: 'Olá! Vim pelo site e quero um orçamento para noiva/evento. Data: __ / Local: __ / Quantas pessoas: __',
+    /* Mensagens dos botões de época (Natal e Ano Novo) */
+    mensagemNatal: 'Olá! Vim pelo site e quero agendar um horário antes do Natal 🎄',
+    mensagemPresente: 'Olá! Vim pelo site e quero dar um momento no Espaço Ohana de presente de Natal. Como funciona?',
+    mensagemAnoNovo: 'Olá! Vim pelo site e quero agendar um horário antes da virada ✨'
   },
 
   instagram: {

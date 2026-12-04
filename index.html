@@ -33,6 +33,8 @@
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/allura.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="img/hero-800.webp" imagesrcset="img/hero-800.webp 640w, img/hero-1440.webp 1152w" imagesizes="(min-width: 960px) 420px, 62vw" fetchpriority="high">
+<!-- Decoração por época (Natal / Ano Novo / resto do ano): roda antes de a página aparecer -->
+<script src="js/season.js"></script>
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -90,6 +92,27 @@
         <use href="#folha" width="42" height="27" transform="translate(104 93) rotate(-36) translate(0 -13.500)"/>
         <use href="#folha" width="40" height="26" transform="translate(117 52) rotate(-140) translate(0 -13)"/>
         <use href="#folha" width="38" height="25" transform="translate(132 26) rotate(-66) translate(0 -12.500)"/>
+      </g>
+    </symbol>
+
+    <!-- Laço de Natal (moldura das fotos) e brilhos de Ano Novo -->
+    <symbol id="laco" viewBox="0 0 92 70">
+      <g fill="currentColor">
+        <path d="M46 27C36 11 14 3 8 13c-5 9 6 21 38 17z"/>
+        <path d="M46 27C56 11 78 3 84 13c5 9-6 21-38 17z"/>
+        <path d="M42 31L26 64l9-4 4 9 9-36z"/>
+        <path d="M50 31l16 33-9-4-4 9-9-36z"/>
+        <ellipse cx="46" cy="29" rx="7" ry="8"/>
+      </g>
+      <g fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2" stroke-linecap="round">
+        <path d="M43 26C33 15 18 10 13 15"/><path d="M49 26c10-11 25-16 30-11"/>
+      </g>
+    </symbol>
+    <symbol id="estrelas" viewBox="0 0 90 60">
+      <g fill="currentColor">
+        <path d="M30 4c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z"/>
+        <path d="M68 22c1.2 7 3.6 9.4 10.6 10.6-7 1.2-9.4 3.6-10.6 10.6-1.2-7-3.6-9.4-10.6-10.6 7-1.2 9.4-3.6 10.6-10.6z"/>
+        <path d="M60 2c.8 4.4 2.2 5.8 6.6 6.6-4.4.8-5.8 2.2-6.6 6.6-.8-4.4-2.2-5.8-6.6-6.6 4.4-.8 5.8-2.2 6.6-6.6z"/>
       </g>
     </symbol>
 
@@ -186,6 +209,8 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
+  <!-- Brilhos dourados: só aparecem no Natal e no Ano Novo (ver js/season.js) -->
+  <div class="brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <svg class="ramo ramo--hero" aria-hidden="true"><use href="#ramo"/></svg>
   <div class="container hero__grade">
     <div class="hero__foto">
@@ -194,10 +219,14 @@
           <source type="image/webp" srcset="img/hero-800.webp 640w, img/hero-1440.webp 1152w" sizes="(min-width: 960px) 420px, 62vw">
           <img src="img/hero-800.jpg" srcset="img/hero-800.jpg 640w, img/hero-1440.jpg 1152w" sizes="(min-width: 960px) 420px, 62vw" width="640" height="800" alt="Dai Rodrigues, do Espaço Ohana, sorrindo com as mãos apoiadas no queixo" fetchpriority="high" decoding="async">
         </picture>
+        <svg class="laco s-natal" aria-hidden="true"><use href="#laco"/></svg>
+        <svg class="estrelas s-ano" aria-hidden="true"><use href="#estrelas"/></svg>
       </div>
     </div>
     <div class="hero__texto">
-      <p class="etiqueta">Epilação &amp; Massagem · Mairiporã</p>
+      <p class="etiqueta s-normal">Epilação &amp; Massagem · Mairiporã</p>
+      <p class="etiqueta s-natal">Agenda de Natal aberta</p>
+      <p class="etiqueta s-ano">Agenda da virada aberta</p>
       <h1>Epilação e <span class="junto">bem-estar</span> com <span class="cursiva">excelência</span></h1>
       <p class="hero__sub">Epilação, massagens e terapias de bem-estar no Centro de Mairiporã, com atendimento humanizado e somente com hora marcada.</p>
       <div class="hero__botoes">
@@ -205,6 +234,58 @@
         <a class="btn btn--contorno btn--g" href="#servicos">Conhecer os serviços</a>
       </div>
       <a class="selo" href="#depoimentos"><svg class="ic ic--cheio" aria-hidden="true"><use href="#i-estrela"/></svg><span><strong><span data-d="nota">5,0</span> no Google</strong> · <span data-d="avaliacoes">45</span> avaliações</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉPOCA: NATAL (aparece sozinha de 20/11 a 25/12, ver js/season.js) ============ -->
+<section class="secao festa festa--natal s-natal" id="natal" aria-labelledby="natal-t">
+  <div class="brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg class="ramo ramo--festa" aria-hidden="true"><use href="#ramo"/></svg>
+  <div class="container festa__grade">
+    <div class="festa__foto rv">
+      <div class="arco arco--festa">
+        <picture>
+            <source type="image/webp" srcset="img/massagem-800.webp 434w, img/massagem-1400.webp 760w" sizes="(min-width: 960px) 340px, 64vw">
+            <img src="img/massagem-800.jpg" srcset="img/massagem-800.jpg 434w, img/massagem-1400.jpg 760w" sizes="(min-width: 960px) 340px, 64vw" width="434" height="800" loading="lazy" decoding="async" alt="Dai fazendo massagem nas costas de uma cliente deitada na maca">
+          </picture>
+        <svg class="laco" aria-hidden="true"><use href="#laco"/></svg>
+      </div>
+    </div>
+    <div class="festa__texto rv">
+      <p class="festa__pre">Natal no Espaço Ohana</p>
+      <h2 id="natal-t" class="festa__t">Feliz Natal</h2>
+      <p>Dezembro passa voando, e quem cuida de todo mundo também merece um tempo. Reserve o seu momento antes das festas: uma massagem para desacelerar ou a epilação em dia para curtir o fim de ano sem preocupação.</p>
+      <div class="festa__botoes">
+        <a class="btn btn--ouro btn--g" data-wa="natal" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar meu horário de Natal</a>
+        <a class="btn btn--linha-ouro btn--g" data-wa="presente" target="_blank" rel="noopener">Quero presentear alguém</a>
+      </div>
+      <p class="festa__nota">Somente com hora marcada: garanta o seu horário com antecedência.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉPOCA: ANO NOVO (aparece sozinha de 26/12 a 31/12, ver js/season.js) ============ -->
+<section class="secao festa festa--ano s-ano" id="ano-novo" aria-labelledby="ano-t">
+  <div class="brilhos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="container festa__grade">
+    <div class="festa__foto rv">
+      <div class="arco arco--festa">
+        <picture>
+            <source type="image/webp" srcset="img/sobre-800.webp 615w, img/sobre-1079.webp 830w" sizes="(min-width: 960px) 340px, 64vw">
+            <img src="img/sobre-800.jpg" srcset="img/sobre-800.jpg 615w, img/sobre-1079.jpg 830w" sizes="(min-width: 960px) 340px, 64vw" width="615" height="800" loading="lazy" decoding="async" alt="Dai Rodrigues sorrindo, de óculos, segurando um blazer claro no ombro">
+          </picture>
+        <svg class="estrelas" aria-hidden="true"><use href="#estrelas"/></svg>
+      </div>
+    </div>
+    <div class="festa__texto rv">
+      <p class="festa__pre">Para fechar o ano</p>
+      <h2 id="ano-t" class="festa__t">Feliz Ano Novo</h2>
+      <p>Entre em 2027 mais leve. Antes da virada, reserve uma pausa para renovar as energias e começar o ano cuidando de você.</p>
+      <div class="festa__botoes">
+        <a class="btn btn--ouro btn--g" data-wa="anoNovo" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar antes da virada</a>
+      </div>
+      <p class="festa__nota">Somente com hora marcada: garanta o seu horário com antecedência.</p>
     </div>
   </div>
 </section>
@@ -691,7 +772,7 @@
       <li><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg><a data-link="instagram" target="_blank" rel="noopener"><span data-d="instagram"></span></a></li>
     </ul>
   </div>
-  <p class="container rodape__fim">© 2026 Espaço Ohana | Beleza e Bem-Estar · Site por Lyle</p>
+  <p class="container rodape__fim">© 2026 Espaço Ohana | Beleza e Bem-Estar<span class="s-natal"> · Feliz Natal!</span><span class="s-ano"> · Feliz Ano Novo!</span> · Site por Lyle</p>
 </footer>
 
 <!-- ============ BOTÃO FLUTUANTE ============ -->
